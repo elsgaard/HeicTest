@@ -1,0 +1,20 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation "com.github.gotson.nightmonkeys:imageio-heif:1.1.0"
+    runtimeOnly "org.slf4j:slf4j-simple:2.0.13"   // optional, for logging
+}
+
+application {
+    mainClass = 'org.example.HeicToPng'
+    applicationDefaultJvmArgs = [
+            "--enable-native-access=ALL-UNNAMED"
+    ]
+}
